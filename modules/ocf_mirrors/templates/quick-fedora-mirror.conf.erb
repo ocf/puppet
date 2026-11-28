@@ -71,7 +71,7 @@ RSYNCTIMEOUT=100
 # script.  You really should be careful if you change things here, as the
 # default value is carefully crafted and rsync can react in unexpected ways to
 # seeminly compatible sets of arguments.
-RSYNCOPTS=(-aSH -f 'R .~tmp~' --stats --preallocate --delay-updates --out-format='@ %i  %n%L')
+RSYNCOPTS=(-aSH -f 'R .~tmp~' --stats --delay-updates --out-format='@ %i  %n%L')
 
 # By default quick-fedora-mirror will try to detect and recover from an aborted
 # rsync run by moving any already downloaded files into place before
