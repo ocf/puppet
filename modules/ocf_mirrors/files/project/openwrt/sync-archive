@@ -1,2 +1,3 @@
 #!/bin/sh -eu
 rsync -avHP --delete rsync://downloads.openwrt.org/downloads/ /opt/mirrors/ftp/openwrt
+rsync -avH --delete-after --delay-updates --safe-links --exclude='.~tmp~/' rsync://openwrt.pixeldeck.net/openwrt/ /opt/mirrors/ftp/openwrt
