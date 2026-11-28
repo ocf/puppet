@@ -29,7 +29,6 @@ class ocf_mirrors {
   include ocf_mirrors::projects::gentoo_distfiles
   include ocf_mirrors::projects::gentoo_portage
   include ocf_mirrors::projects::gimp
-  include ocf_mirrors::projects::gnome
   include ocf_mirrors::projects::gnu
   include ocf_mirrors::projects::gutenberg
   include ocf_mirrors::projects::ipfire

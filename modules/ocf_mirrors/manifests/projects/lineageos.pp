@@ -12,13 +12,13 @@ class ocf_mirrors::projects::lineageos {
   ocf_mirrors::monitoring { 'lineageos':
     type          => 'unix_timestamp',
     upstream_host => 'mirror.accum.se',
-    ts_path       => 'mirror/lineageos/TIMESTAMP',
+    upstream_path => '/mirror/lineageos',
+    ts_path       => 'TIMESTAMP',
   }
 
   ocf_mirrors::timer {
     'lineageos':
       exec_start => '/opt/mirrors/project/lineageos/sync-archive',
-      hour       => '0/6',
-      minute     => '40';
+      minute     => '15';
   }
 }
