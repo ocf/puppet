@@ -39,7 +39,6 @@ define ocf::nginx_proxy(
         ssl_key          => $ssl_key,
         ssl_dhparam      => $ssl_dhparam,
         http2            => 'off',
-        http3            => 'off',
 
         add_header       => merge({
           # HSTS header
@@ -71,7 +70,6 @@ define ocf::nginx_proxy(
           ssl_key           => $ssl_key,
           ssl_dhparam       => $ssl_dhparam,
           http2             => 'off',
-          http3             => 'off',
 
           add_header        => merge({
             # HSTS header
@@ -89,7 +87,6 @@ define ocf::nginx_proxy(
       proxy_set_header => concat($base_headers, $proxy_set_header),
       add_header       => $headers,
       http2            => 'off',
-      http3            => 'off',
       *                => $nginx_options,
     }
   }
