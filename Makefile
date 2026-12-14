@@ -5,10 +5,10 @@ ENVIRONMENT := $(notdir $(realpath $(CURDIR)))
 all: vendor .resource_types install-hooks
 
 .PHONY: venv
-venv: bin/venv-update Makefile
-	bin/venv-update \
-		venv= $@ -ppython3 \
-		install= pre-commit\>=1.0.0 importlib-metadata\<2.0.0 virtualenv==20.15.1
+venv: Makefile
+	python3 -m venv $@
+	$@/bin/pip install --upgrade pip
+	$@/bin/pip install 'pre-commit>=1.0.0'
 
 .PHONY: test
 test: venv install-hooks
