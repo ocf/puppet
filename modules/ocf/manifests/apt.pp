@@ -84,6 +84,24 @@ class ocf::apt($stage = 'first') {
       class { 'apt::backports':
       location => 'https://mirrors.ocf.berkeley.edu/debian/';
       }
+
+      apt::source {
+        'puppetlabs':
+          location => 'https://mirrors.ocf.berkeley.edu/puppetlabs/apt/',
+          release  => $facts['os']['distro']['codename'],
+          repos    => 'puppet7',
+          keyring  => '/etc/apt/keyrings/puppetlabs.gpg',
+          require  => Apt::Keyring['puppetlabs.gpg'],
+      }
+
+      # Add the puppetlabs apt repo key
+      apt::keyring { 'puppetlabs.gpg':
+        source => 'https://mirrors.ocf.berkeley.edu/puppetlabs/apt/pubkey.gpg';
+      }
+
+      apt::keyring { 'ocf.gpg':
+        source => 'https://apt.ocf.berkeley.edu/pubkey.gpg';
+      }
     }
   elsif $facts['os']['release']['major'] == '10' {
     apt::source {
@@ -144,6 +162,23 @@ class ocf::apt($stage = 'first') {
       location => 'https://mirrors.ocf.berkeley.edu/debian/';
       }
 
+      apt::source {
+        'puppetlabs':
+          location => 'https://mirrors.ocf.berkeley.edu/puppetlabs/apt/',
+          release  => $facts['os']['distro']['codename'],
+          repos    => 'puppet7',
+          keyring  => '/etc/apt/keyrings/puppetlabs.gpg',
+          require  => Apt::Keyring['puppetlabs.gpg'],
+      }
+
+      # Add the puppetlabs apt repo key
+      apt::keyring { 'puppetlabs.gpg':
+        source => 'https://mirrors.ocf.berkeley.edu/puppetlabs/apt/pubkey.gpg';
+      }
+
+      apt::keyring { 'ocf.gpg':
+        source => 'https://apt.ocf.berkeley.edu/pubkey.gpg';
+      }
     }
   else {
     apt::source {
@@ -170,38 +205,12 @@ class ocf::apt($stage = 'first') {
           include  => {
           src => true
           };
-
-      'ocf':
-          location => 'https://apt.ocf.berkeley.edu/',
-          release  => $facts['os']['distro']['codename'],
-          repos    => 'main',
-          keyring  => '/etc/apt/keyrings/ocf.gpg',
-          require  => Apt::Keyring['ocf.gpg'],
-          include  => {
-          src => true
-          };
-
-      'ocf-backports':
-          location => 'https://apt.ocf.berkeley.edu/',
-          release  => "${facts['os']['distro']['codename']}-backports",
-          repos    => 'main',
-          keyring  => '/etc/apt/keyrings/ocf.gpg',
-          require  => Apt::Keyring['ocf.gpg'],
-          include  => {
-          src => true
-          };
       }
 
       # Pin anything coming from *-backports to be lower than normal priority
       apt::pin { 'ocf-backports':
       priority => 200,
       codename => "${facts['os']['distro']['codename']}-backports",
-      }
-
-      # Pin anything coming from puppetlabs-apt to be higher than normal priority
-      apt::pin { 'puppetlabs-apt':
-      priority => 900,
-      codename => 'bullseye',
       }
 
       # TODO: Submit patch to puppetlabs-apt to enable having includes for
@@ -229,23 +238,6 @@ class ocf::apt($stage = 'first') {
           src => true
         };
     }
-  }
-  apt::source {
-    'puppetlabs':
-      location => 'https://mirrors.ocf.berkeley.edu/puppetlabs/apt/',
-      release  => $facts['os']['distro']['codename'],
-      repos    => 'puppet7',
-      keyring  => '/etc/apt/keyrings/puppetlabs.gpg',
-      require  => Apt::Keyring['puppetlabs.gpg'],
-  }
-
-  # Add the puppetlabs apt repo key
-  apt::keyring { 'puppetlabs.gpg':
-    source => 'https://mirrors.ocf.berkeley.edu/puppetlabs/apt/pubkey.gpg';
-  }
-
-  apt::keyring { 'ocf.gpg':
-    source => 'https://apt.ocf.berkeley.edu/pubkey.gpg';
   }
 
   # Configure automatic security upgrades
