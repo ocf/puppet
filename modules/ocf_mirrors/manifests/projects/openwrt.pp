@@ -9,6 +9,13 @@ class ocf_mirrors::projects::openwrt {
       recurse => true;
   }
 
+  ocf_mirrors::monitoring { 'openwrt':
+    type          => 'unix_timestamp',
+    upstream_host => 'openwrt.pixeldeck.net',
+    upstream_path => '',
+    ts_path       => 'lastsync',
+  }
+
   ocf_mirrors::timer {
     'openwrt':
       exec_start => '/opt/mirrors/project/openwrt/sync-archive',
