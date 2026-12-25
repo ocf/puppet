@@ -42,8 +42,8 @@ ssl = {
     };
     ciphers = "DH+AES:ECDH+AES:+ECDH+SHA:AES:!PSK:!SRP:!DSS:!ADH:!AECDH";
     curve = "secp521r1";
-    key = "/etc/ssl/private/<%= @fqdn -%>.key";
-    certificate = "/etc/ssl/private/<%= @fqdn -%>.bundle";
+    key = "/etc/ssl/private/<%= @facts["networking"]["fqdn"] -%>.key";
+    certificate = "/etc/ssl/private/<%= @facts["networking"]["fqdn"] -%>.bundle";
 }
 
 c2s_require_encryption = true

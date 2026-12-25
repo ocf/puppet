@@ -9,4 +9,4 @@ workers = <%= @processors['count'] %>
 keepalive = 32767
 user = "_hitch"
 
-pem-file = "/etc/ssl/private/<%= @fqdn %>.pem"
+pem-file = "/etc/ssl/private/<%= @facts["networking"]["fqdn"] %>.pem"
