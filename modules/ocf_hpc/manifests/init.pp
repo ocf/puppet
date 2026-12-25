@@ -16,7 +16,7 @@ class ocf_hpc {
     # It also assumes the slurmdbd host is the same machine as the controller.
     $slurm_controller_query = puppetdb_query('inventory[facts] { resources { type = "Class" and title = "Ocf_hpc::Controller" } }')
     $slurm_controller_hostname = ($slurm_controller_query == undef or empty($slurm_controller_query)) ? {
-      false => $slurm_controller_query[0]['facts']['hostname'],
+      false => $slurm_controller_query[0]['facts']['networking']['hostname'],
       true  => '',
     }
     file { '/etc/slurm/slurm.conf':
