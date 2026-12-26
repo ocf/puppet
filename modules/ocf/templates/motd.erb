@@ -29,7 +29,7 @@ def info_line(prefix, info)
 end
 -%>
 <% full_type = (@is_virtual ? 'virtual ' : 'physical ') + @type -%>
-<%= bold("Hi, I am #{red(@hostname)}, a #{red(full_type)} at #{red(@ipHostNumber)}.") %>
+<%= bold("Hi, I am #{red(@facts["networking"]["hostname"])}, a #{red(full_type)} at #{red(@ipHostNumber)}.") %>
 <%= motd_line(@description) -%>
 <%= info_line('Puppet classes',     @classes_from_hiera) -%>
 <%= info_line('Puppet environment', @environment) if @environment.to_s != 'production' -%>

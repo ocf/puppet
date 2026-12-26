@@ -6,7 +6,7 @@ ArchiveSuspend=no
 #ArchiveScript=/usr/sbin/slurm.dbd.archive
 #AuthInfo=/var/run/munge/munge.socket.2
 AuthType=auth/munge
-DbdHost=<%= @hostname %>
+DbdHost=<%= @facts['networking']['hostname'] %>
 #DbdBackupHost=
 DebugLevel=4
 PurgeEventAfter=1month
