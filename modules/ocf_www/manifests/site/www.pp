@@ -37,7 +37,7 @@ class ocf_www::site::www {
 
   # TODO: dev-death should add a robots.txt disallowing everything
   $www_options = {
-    servername          => 'www.ocf.berkeley.edu',
+    servername          => 'https://www.ocf.berkeley.edu',
     serveraliases       => ['dev-www.ocf.berkeley.edu'],
     docroot             => '/services/http/users',
 

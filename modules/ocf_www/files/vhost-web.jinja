@@ -1,7 +1,7 @@
 {% if not vhost.is_redirect %}
 # {{vhost.comment}}
 <VirtualHost 127.0.0.1:{{backend_port}}>
-    ServerName {{vhost.fqdn}}
+    ServerName {{vhost.canonical_url}}
     ServerAdmin {{vhost.contact_email}}
 
     # Trust X-Forwarded-Proto from nginx so %{HTTPS} works in .htaccess
